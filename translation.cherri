@@ -1,0 +1,46 @@
+#include 'actions/web'
+#include 'actions/scripting'
+#define color darkblue
+#define glyph globe
+
+/*
+Запрашиваем текст
+
+*/
+if ShortcutInput {
+	@text = ShortcutInput
+} else {
+	@text = prompt("Введите текст:")
+}
+
+/*
+Запрашиваем язык
+
+*/
+const languages = list(
+               "Английский",
+               "Французский",
+               "Итальянский",
+               "Китайский",
+               "Японский",
+               "Русский",
+               "Другой"
+               )
+@chosenLang = chooseFromList(languages, "Выберите язык из списка:")
+if chosenLang == "Другой" {
+	@chosenLang = prompt("Введите язык")
+}
+
+/*
+Собираем промпт
+
+*/
+const prompt = "Переведи слово или фразу на нужный язык без потери смысла. Также приведи несколько примеров. Используй следующие инструкции:\n\n- Автоматически определи язык вводимого текста\n- Переведи на этот язык: {chosenLang}\n- Переведи этот текст: {text}"
+const encodedPrompt = urlEncode(prompt)
+
+/*
+Собираем URL
+
+*/
+const URL = "https://t3.chat/new?model=gpt-5-chat&q={encodedPrompt}"
+showWebpage(URL)

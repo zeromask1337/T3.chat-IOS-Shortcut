@@ -1,0 +1,24 @@
+#include 'actions/web'
+#include 'actions/shortcuts'
+#define name T3.chat
+
+#define color blue
+#define glyph telescope
+
+/*
+Запрашиваем текст
+
+*/
+menu "Что вам нужно?" {
+  item "Поиск":
+  	if ShortcutInput {
+  		@text = ShortcutInput
+  	} else {
+  		@text = prompt("Введите запрос:")
+  	}
+  	const encodedPrompt = urlEncode(text)
+  	const URL = "https://t3.chat/new?model=gpt-5-chat&q={encodedPrompt}"
+  	showWebpage(URL)
+  item "Перевод":
+  	#include 'Translate_in_T3.chat.cherri'
+}
