@@ -1,4 +1,3 @@
-#include 'actions/web'
 #include 'actions/scripting'
 #define color darkblue
 #define glyph globe
@@ -36,11 +35,11 @@ if chosenLang == "Другой" {
 
 */
 const prompt = "Переведи слово или фразу на нужный язык без потери смысла. Также приведи несколько примеров. Используй следующие инструкции:\n\n- Автоматически определи язык вводимого текста\n- Переведи на этот язык: {chosenLang}\n- Переведи этот текст: {text}"
-const encodedPrompt = urlEncode(prompt)
+const encodedTranslationPrompt = urlEncode(prompt)
 
 /*
 Собираем URL
 
 */
-const URL = "https://t3.chat/new?model=gpt-5-chat&q={encodedPrompt}"
-showWebpage(URL)
+const translationURL = "https://t3.chat/new?model=gpt-5-chat&q={encodedTranslationPrompt}"
+showWebpage(translationURL)

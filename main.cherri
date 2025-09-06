@@ -16,9 +16,9 @@ menu "Что вам нужно?" {
   	} else {
   		@text = prompt("Введите запрос:")
   	}
-  	const encodedPrompt = urlEncode(text)
-  	const URL = "https://t3.chat/new?model=gpt-5-chat&q={encodedPrompt}"
-  	showWebpage(URL)
+  	const encodedSearchPrompt = urlEncode(text)
+  	const searchURL = "https://t3.chat/new?model=gpt-5-chat&q={encodedSearchPrompt}"
+  	showWebpage(searchURL)
   item "Перевод":
-  	#include 'Translate_in_T3.chat.cherri'
+  	#include 'translation.cherri'
 }
